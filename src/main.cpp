@@ -71,9 +71,9 @@ Chassis chassis(
     sensors
 );
 
-// ==========================================
+
+
 // LCD BUTTON
-// ==========================================
 
 void on_center_button() {
 
@@ -88,9 +88,9 @@ void on_center_button() {
     }
 }
 
-// ==========================================
+
+
 // INITIALIZE
-// ==========================================
 
 void initialize() {
 
@@ -142,9 +142,9 @@ void disabled() {
 void competition_initialize() {
 }
 
-// ==========================================
+
+
 // RED COLOUR DETECTION FUNCTION
-// ==========================================
 
 bool redDetected() {
 
@@ -171,9 +171,9 @@ bool redDetected() {
     return false;
 }
 
-// ==========================================
+
+
 // AUTONOMOUS
-// ==========================================
 
 void autonomous() {
 
@@ -243,9 +243,8 @@ void autonomous() {
 }
 
 
-// ==========================================
+
 // OPERATOR CONTROL
-// ==========================================
 
 void opcontrol() {
 
@@ -297,4 +296,55 @@ void opcontrol() {
     }
 }
 
+
+
+
+
+// ==========================================
+// BELOW IS THE CODE FOR DIRVER CONTROL THE CLAW (USED CNTROLLER)
+// ==========================================
+
+#include "main.h"
+
+pros::Controller master(pros::E_CONTROLLER_MASTER);
+
+pros::MotorGroup claw({11}, pros::MotorGearset::red);
+
+void initialize() {
+
+    claw.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+
+}
+
+
+void opcontrol() {
+
+    const int CLAW_SPEED = 50;
+
+    while (true) {
+
+        // L1: Open claw
+        if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+
+            claw.move(50);
+
+        }
+
+        // L2: Close claw
+        else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+
+            claw.move(-50);
+
+        }
+
+        // Release buttons: Hold claw
+        else {
+
+            claw.brake();
+
+        }
+
+        pros::delay(20);
+    }
+}
 
